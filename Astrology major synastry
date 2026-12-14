@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Astrology Major · Synastry Chart Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-rose: #d98b9b;
+    --bg-rose-deep: #c97788;
+    --card-blush: #f6e1e6;
+    --card-blush-soft: #f9ebee;
+    --ink: #23191c;
+    --ink-muted: #5a464c;
+    --border-ink: #4a353b;
+    --input-bg: #fff9fa;
+    --btn-top: #f7dbe2;
+    --btn-bottom: #e5a5b3;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #df93a2 0%, #d48293 50%, #cb7788 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 36px 16px 48px;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .compass-wrap {
+    width: 148px;
+    height: 148px;
+    margin: 0 auto 18px;
+  }
+
+  .compass-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(35, 25, 28, 0.16));
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(35, 25, 28, 0.22);
+    margin: 0 auto 18px;
+    max-width: 440px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  h1 em {
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--ink);
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.55;
+  }
+
+  .card {
+    background: var(--card-blush);
+    border: 1px solid var(--border-ink);
+    border-radius: 6px;
+    padding: 24px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 26px rgba(35, 25, 28, 0.08);
+  }
+
+  .card-inner-frame {
+    border: 1px solid rgba(74, 53, 59, 0.25);
+    border-radius: 4px;
+    padding: 20px 18px;
+    background: var(--card-blush-soft);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 18px;
+    line-height: 1.15;
+  }
+
+  .person-heading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-bottom: 8px;
+    margin: 20px 0 14px;
+    border-bottom: 1px solid rgba(74, 53, 59, 0.25);
+  }
+
+  .person-heading.first {
+    margin-top: 4px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+    h1 {
+      font-size: 34px;
+    }
+  }
+
+  .field {
+    margin-bottom: 13px;
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  input[type="time"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: var(--input-bg);
+    border: 1px solid var(--border-ink);
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px rgba(217, 139, 155, 0.35);
+  }
+
+  input:disabled {
+    opacity: 0.55;
+    background: #efe0e4;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .placidus-check {
+    margin: 16px 0 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(74, 53, 59, 0.2);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+    border: 1px solid var(--border-ink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.15s ease;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    filter: brightness(0.97);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-secondary {
+    background: var(--input-bg);
+    margin-top: 10px;
+  }
+
+  .results-box {
+    display: none;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-ink);
+  }
+
+  .results-box.active {
+    display: block;
+  }
+
+  .pair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .pair-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mini-card {
+    background: var(--input-bg);
+    border: 1px solid rgba(74, 53, 59, 0.45);
+    border-radius: 4px;
+    padding: 12px;
+  }
+
+  .mini-card h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .mini-card .sign-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .mini-card p {
+    font-size: 12.5px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .compat-note {
+    background: var(--input-bg);
+    border: 1px solid rgba(74, 53, 59, 0.45);
+    border-radius: 4px;
+    padding: 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .compat-note strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .copy-status {
+    font-size: 12px;
+    text-align: center;
+    color: var(--ink);
+    margin-top: 8px;
+    min-height: 18px;
+  }
+
+  .glyph {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .info-lead {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .info-body {
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .steps-list {
+    list-style: none;
+    margin-bottom: 18px;
+  }
+
+  .steps-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 16px;
+    min-width: 16px;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="compass-wrap">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="#f6e1e6" stroke="#4a353b" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="68" fill="#1e1719" stroke="#4a353b" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="46" fill="none" stroke="#6f5a60" stroke-width="1"/>
+          <line x1="100" y1="32" x2="100" y2="168" stroke="#6f5a60" stroke-width="1"/>
+          <line x1="32" y1="100" x2="168" y2="100" stroke="#6f5a60" stroke-width="1"/>
+          <polygon points="100,48 109,91 152,100 109,109 100,152 91,109 48,100 91,91" fill="#2b2124" stroke="#b99aa2" stroke-width="1.2"/>
+          <g font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#23191c" text-anchor="middle">
+            <text x="118" y="21" transform="rotate(15 118 21)">ARI</text>
+            <text x="148" y="34" transform="rotate(45 148 34)">TAU</text>
+            <text x="171" y="61" transform="rotate(75 171 61)">GEM</text>
+            <text x="178" y="96" transform="rotate(105 178 96)">CAN</text>
+            <text x="169" y="132" transform="rotate(135 169 132)">LEO</text>
+            <text x="145" y="162" transform="rotate(165 145 162)">VIR</text>
+            <text x="112" y="178" transform="rotate(195 112 178)">LIB</text>
+            <text x="76" y="176" transform="rotate(225 76 176)">SCO</text>
+            <text x="45" y="157" transform="rotate(255 45 157)">SAG</text>
+            <text x="26" y="126" transform="rotate(285 26 126)">CAP</text>
+            <text x="25" y="90" transform="rotate(315 25 90)">AQU</text>
+            <text x="42" y="56" transform="rotate(345 42 56)">PIS</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="eyebrow">ASTROLOGY MAJOR &middot; SYNASTRY CHART INTAKE</div>
+      <div class="divider"></div>
+      <h1>Find your connection<br>in the <em>sky.</em></h1>
+      <p class="subtitle">Tell us when and where both of you arrived. We’ll read your Sun sign pairing, elemental harmony, Chinese zodiac compatibility, and Life Path connection instantly, and log your details for a full synastry reading.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-inner-frame">
+        <h2>Your &amp; their birth details</h2>
+
+        <form id="synastryForm">
+          <div class="person-heading first">Person 1</div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="p1Name">Full Name</label>
+              <input type="text" id="p1Name" placeholder="As you'd like it on your chart" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p1Email">Email Address</label>
+              <input type="email" id="p1Email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="p1Date">Birth Date</label>
+              <input type="date" id="p1Date" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p1Time">Exact Birth Time</label>
+              <input type="time" id="p1Time" />
+              <label class="checkbox-row">
+                <input type="checkbox" id="p1Unknown" />
+                <span>Exact birth time unknown</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label class="field-label" for="p1City">Birth City</label>
+              <input type="text" id="p1City" placeholder="e.g. Baltimore" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p1State">State / Region</label>
+              <input type="text" id="p1State" placeholder="e.g. Maryland" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p1Country">Country</label>
+              <input type="text" id="p1Country" placeholder="e.g. United States" required />
+            </div>
+          </div>
+
+          <div class="person-heading">Person 2</div>
+          <div class="field">
+            <label class="field-label" for="p2Name">Partner's Name</label>
+            <input type="text" id="p2Name" placeholder="Their full name" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="p2Date">Birth Date</label>
+              <input type="date" id="p2Date" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p2Time">Exact Birth Time</label>
+              <input type="time" id="p2Time" />
+              <label class="checkbox-row">
+                <input type="checkbox" id="p2Unknown" />
+                <span>Exact birth time unknown</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label class="field-label" for="p2City">Birth City</label>
+              <input type="text" id="p2City" placeholder="e.g. Los Angeles" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p2State">State / Region</label>
+              <input type="text" id="p2State" placeholder="e.g. California" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="p2Country">Country</label>
+              <input type="text" id="p2Country" placeholder="e.g. United States" required />
+            </div>
+          </div>
+
+          <label class="checkbox-row placidus-check">
+            <input type="checkbox" id="placidusReq" checked />
+            <span>I’d also like a full Placidus synastry breakdown</span>
+          </label>
+
+          <button type="submit" class="btn">Reveal Synastry</button>
+        </form>
+
+        <div id="resultsBox" class="results-box">
+          <div class="pair-grid" id="pairCards"></div>
+          <div class="compat-note" id="compatSummary"></div>
+          <button type="button" id="copyBtn" class="btn btn-secondary">Copy Synastry Summary</button>
+          <div id="copyStatus" class="copy-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <svg class="glyph" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="14" stroke="#4a353b" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="8" stroke="#4a353b" stroke-width="1.2"/>
+        <line x1="18" y1="2" x2="18" y2="34" stroke="#4a353b" stroke-width="1.2"/>
+        <line x1="2" y1="18" x2="34" y2="18" stroke="#4a353b" stroke-width="1.2"/>
+      </svg>
+
+      <h2>Request your full Placidus synastry breakdown</h2>
+      <p class="info-lead">Full synastry reading with breakdown: your combined bi-wheel chart, major aspect lines, house overlays, and a comprehensive written reading of both partners.</p>
+      <p class="info-body">Your individual Sun signs are only the beginning. The full synastry chart analyzes how both of your charts interact across all twelve houses, calculated with the Placidus house system.</p>
+
+      <ol class="steps-list">
+        <li><span class="step-num">1.</span><span>Fill in the form above with the most exact times and places you have. Tick the Placidus option so your request is logged with your intake.</span></li>
+        <li><span class="step-num">2.</span><span>Press <strong>Copy Synastry Summary</strong> and send it to your Astrology Major astrologer with the words <em>“synastry chart request”</em>.</span></li>
+        <li><span class="step-num">3.</span><span>Your synastry breakdown is prepared from both birth times and locations. If any time is unknown, we can work from a noon chart and will note what it can’t show, such as house overlays.</span></li>
+      </ol>
+
+      <a href="#synastryForm" class="btn" id="bookBtn">Book Your Synastry Reading</a>
+    </section>
+
+    <footer class="footer">ASTROLOGY MAJOR &middot; FOR REFLECTION AND ENTERTAINMENT</footer>
+  </div>
+
+<script>
+  const p1Unknown = document.getElementById('p1Unknown');
+  const p1Time = document.getElementById('p1Time');
+  const p2Unknown = document.getElementById('p2Unknown');
+  const p2Time = document.getElementById('p2Time');
+
+  p1Unknown.addEventListener('change', () => {
+    p1Time.disabled = p1Unknown.checked;
+    if (p1Unknown.checked) p1Time.value = '';
+  });
+
+  p2Unknown.addEventListener('change', () => {
+    p2Time.disabled = p2Unknown.checked;
+    if (p2Unknown.checked) p2Time.value = '';
+  });
+
+  function getSunSign(month, day) {
+    const signs = [
+      { name: 'Capricorn', element: 'Earth', modality: 'Cardinal', end: [1, 19] },
+      { name: 'Aquarius', element: 'Air', modality: 'Fixed', end: [2, 18] },
+      { name: 'Pisces', element: 'Water', modality: 'Mutable', end: [3, 20] },
+      { name: 'Aries', element: 'Fire', modality: 'Cardinal', end: [4, 19] },
+      { name: 'Taurus', element: 'Earth', modality: 'Fixed', end: [5, 20] },
+      { name: 'Gemini', element: 'Air', modality: 'Mutable', end: [6, 20] },
+      { name: 'Cancer', element: 'Water', modality: 'Cardinal', end: [7, 22] },
+      { name: 'Leo', element: 'Fire', modality: 'Fixed', end: [8, 22] },
+      { name: 'Virgo', element: 'Earth', modality: 'Mutable', end: [9, 22] },
+      { name: 'Libra', element: 'Air', modality: 'Cardinal', end: [10, 22] },
+      { name: 'Scorpio', element: 'Water', modality: 'Fixed', end: [11, 21] },
+      { name: 'Sagittarius', element: 'Fire', modality: 'Mutable', end: [12, 21] },
+      { name: 'Capricorn', element: 'Earth', modality: 'Cardinal', end: [12, 31] }
+    ];
+    for (const s of signs) {
+      if (month < s.end[0] || (month === s.end[0] && day <= s.end[1])) return s;
+    }
+    return signs[0];
+  }
+
+  function getChineseZodiac(year) {
+    const animals = ['Monkey', 'Rooster', 'Dog', 'Pig', 'Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat'];
+    return animals[year % 12];
+  }
+
+  function getLifePath(dateStr) {
+    const digits = dateStr.replace(/\D/g, '').split('').map(Number);
+    let sum = digits.reduce((a, b) => a + b, 0);
+    while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
+      sum = String(sum).split('').map(Number).reduce((a, b) => a + b, 0);
+    }
+    return sum;
+  }
+
+  function getElementHarmony(el1, el2) {
+    if (el1 === el2) {
+      return `Same-Element Resonance (${el1} + ${el2}): Natural instinctual understanding, shared pacing, and effortless mutual recognition.`;
+    }
+    const pair = [el1, el2].sort().join('-');
+    const dynamics = {
+      'Air-Fire': 'Air + Fire Synergy: High-energy inspiration where ideas spark immediate action and lively curiosity.',
+      'Earth-Water': 'Earth + Water Synergy: Grounded emotional nourishment—steadiness meets intuition and depth.',
+      'Fire-Water': 'Fire + Water Alchemy: Passionate contrast between outward drive and deep emotional undercurrents.',
+      'Air-Earth': 'Air + Earth Balance: Visionary perspective paired with practical structure and tangible follow-through.',
+      'Air-Water': 'Air + Water Dialogue: Bridging intellect and feeling—growth comes through translating emotion into clear words.',
+      'Earth-Fire': 'Earth + Fire Momentum: Combining bold momentum with patience, craft, and lasting results.'
+    };
+    return dynamics[pair] || `${el1} + ${el2} Dynamic`;
+  }
+
+  let latestSummaryText = '';
+
+  document.getElementById('synastryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const p1 = {
+      name: document.getElementById('p1Name').value.trim(),
+      email: document.getElementById('p1Email').value.trim(),
+      date: document.getElementById('p1Date').value,
+      time: p1Unknown.checked ? 'Unknown (Noon chart)' : (p1Time.value || 'Not provided'),
+      place: [document.getElementById('p1City').value.trim(), document.getElementById('p1State').value.trim(), document.getElementById('p1Country').value.trim()].filter(Boolean).join(', ')
+    };
+
+    const p2 = {
+      name: document.getElementById('p2Name').value.trim(),
+      date: document.getElementById('p2Date').value,
+      time: p2Unknown.checked ? 'Unknown (Noon chart)' : (p2Time.value || 'Not provided'),
+      place: [document.getElementById('p2City').value.trim(), document.getElementById('p2State').value.trim(), document.getElementById('p2Country').value.trim()].filter(Boolean).join(', ')
+    };
+
+    const wantsPlacidus = document.getElementById('placidusReq').checked;
+
+    const [y1, m1, d1] = p1.date.split('-').map(Number);
+    const [y2, m2, d2] = p2.date.split('-').map(Number);
+
+    const sun1 = getSunSign(m1, d1);
+    const sun2 = getSunSign(m2, d2);
+    const cz1 = getChineseZodiac(y1);
+    const cz2 = getChineseZodiac(y2);
+    const lp1 = getLifePath(p1.date);
+    const lp2 = getLifePath(p2.date);
+
+    document.getElementById('pairCards').innerHTML = `
+      <div class="mini-card">
+        <h4>${p1.name}</h4>
+        <div class="sign-title">${sun1.name} Sun</div>
+        <p><strong>Element:</strong> ${sun1.element} (${sun1.modality})</p>
+        <p><strong>Chinese Zodiac:</strong> ${cz1}</p>
+        <p><strong>Life Path:</strong> ${lp1}</p>
+      </div>
+      <div class="mini-card">
+        <h4>${p2.name}</h4>
+        <div class="sign-title">${sun2.name} Sun</div>
+        <p><strong>Element:</strong> ${sun2.element} (${sun2.modality})</p>
+        <p><strong>Chinese Zodiac:</strong> ${cz2}</p>
+        <p><strong>Life Path:</strong> ${lp2}</p>
+      </div>
+    `;
+
+    const harmonyText = getElementHarmony(sun1.element, sun2.element);
+    document.getElementById('compatSummary').innerHTML = `
+      <strong>${sun1.name} &times; ${sun2.name} Synastry Snapshot</strong>
+      ${harmonyText}<br><br>
+      <strong>Life Path Pairing (${lp1} &amp; ${lp2}):</strong> Blending Life Path ${lp1} and Life Path ${lp2} highlights how your core life lessons and relationship rhythms support one another.
+    `;
+
+    latestSummaryText = [
+      `ASTROLOGY MAJOR — SYNASTRY CHART REQUEST`,
+      `Placidus Full Breakdown Requested: ${wantsPlacidus ? 'Yes' : 'No'}`,
+      ``,
+      `PERSON 1: ${p1.name}`,
+      `Email: ${p1.email}`,
+      `Birth Date: ${p1.date} | Time: ${p1.time}`,
+      `Birth Location: ${p1.place}`,
+      `Snapshot: ${sun1.name} Sun (${sun1.element}/${sun1.modality}) | Chinese Zodiac: ${cz1} | Life Path: ${lp1}`,
+      ``,
+      `PERSON 2: ${p2.name}`,
+      `Birth Date: ${p2.date} | Time: ${p2.time}`,
+      `Birth Location: ${p2.place}`,
+      `Snapshot: ${sun2.name} Sun (${sun2.element}/${sun2.modality}) | Chinese Zodiac: ${cz2} | Life Path: ${lp2}`
+    ].join('\n');
+
+    const resultsBox = document.getElementById('resultsBox');
+    resultsBox.classList.add('active');
+    document.getElementById('copyStatus').textContent = '';
+    resultsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    if (!latestSummaryText) return;
+    try {
+      await navigator.clipboard.writeText(latestSummaryText);
+      document.getElementById('copyStatus').textContent = 'Synastry details copied! Send with "synastry chart request".';
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = latestSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('copyStatus').textContent = 'Synastry details copied! Send with "synastry chart request".';
+    }
+  });
+</script>
+</body>
+</html>
